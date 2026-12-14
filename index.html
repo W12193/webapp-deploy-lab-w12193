@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="用于对比 IaaS 与 PaaS 部署流程的简易 Web 应用" />
+  <title>云部署实验 · 任务看板</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">CLOUD DEPLOYMENT LAB</span>
+        <span class="badge" id="platformBadge">检测中…</span>
+      </div>
+      <h1>一个简单 Web 应用<br />在 IaaS 与 PaaS 上的部署步骤对比</h1>
+      <p class="intro">
+        同一个应用，两种部署方式。页面右上角会显示当前运行平台，
+        下方数据读写均通过后端 REST API 完成。
+      </p>
+    </header>
+
+    <section class="meta-grid" aria-label="运行环境信息">
+      <div class="meta-card"><span class="meta-label">运行平台</span><strong id="metaPlatform">—</strong></div>
+      <div class="meta-card"><span class="meta-label">存储模式</span><strong id="metaStorage">—</strong></div>
+      <div class="meta-card"><span class="meta-label">应用版本</span><strong id="metaVersion">—</strong></div>
+      <div class="meta-card"><span class="meta-label">健康状态</span><strong id="metaHealth">检测中…</strong></div>
+    </section>
+
+    <main class="board">
+      <h2>实验任务清单 <span class="count" id="taskCount">0</span></h2>
+
+      <form class="add-form" id="addForm">
+        <input id="taskInput" type="text" maxlength="120" autocomplete="off"
+               placeholder="添加一个任务，例如：完成 ECS 安全组配置" />
+        <button type="submit">添加任务</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="任务筛选">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="active">待办</button>
+        <button class="filter" data-filter="done">已完成</button>
+      </div>
+
+      <ul class="task-list" id="taskList"></ul>
+      <p class="empty" id="emptyState" hidden>暂无任务，先添加一条试试。</p>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <span>可验证的接口：</span>
+        <a href="/health" target="_blank" rel="noopener">/health</a>
+        <a href="/api/meta" target="_blank" rel="noopener">/api/meta</a>
+        <a href="/api/tasks" target="_blank" rel="noopener">/api/tasks</a>
+      </div>
+      <span>Python Flask + Gunicorn · 同一份代码，两套部署流程</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

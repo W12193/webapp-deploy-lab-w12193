@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cloud-deploy-lab-python
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: "gunicorn 'app:create_app()' --bind 0.0.0.0:$PORT --workers 2 --timeout 60"
+    healthCheckPath: /health
+    envVars:
+      - key: PLATFORM
+        value: render-python
+      - key: STORAGE
+        value: memory
+      - key: APP_VERSION
+        value: 1.0.0
