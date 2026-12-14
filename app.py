@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from datetime import datetime, timezone
 
@@ -14,7 +15,10 @@ START_TIME = time.monotonic()
 
 
 def create_app() -> Flask:
-    app = Flask(__name__, static_folder="static", static_url_path="")
+    # 兼容两种目录结构：标准 static/ 子目录，或前端文件平铺在根目录（如 GitHub 网页上传）
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    static_dir = "static" if os.path.isdir(os.path.join(base_dir, "static")) else "."
+    app = Flask(__name__, static_folder=static_dir, static_url_path="")
     # Flask 2.3+ 用 app.json 配置；保持中文可读、字段顺序与 Node 版一致
     app.json.ensure_ascii = False
     app.json.sort_keys = False
